@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wires or Storage? — Max Zhaoyi Wang</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../project-styles.css">
+  <style>
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .cta { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--text); padding: 0.65rem 1.1rem; color: var(--text); transition: background 0.2s, color 0.2s; }
+    .cta:hover { background: var(--text); color: var(--bg); }
+    .cta.ghost { border-color: var(--border); color: var(--muted); }
+    .cta.ghost:hover { background: var(--hover-bg); color: var(--text); }
+    .findings { list-style: none; max-width: 760px; }
+    .findings li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; padding: 1rem 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.7; }
+    .findings li span { font-size: 11px; color: var(--muted); padding-top: 0.35rem; }
+    .findings b { font-weight: 500; }
+    .deck-embed iframe { height: min(78vh, 720px); background: #191414; }
+  </style>
+</head>
+<body>
+
+  <nav class="project-nav">
+    <a href="../index.html" class="back-link">All Work</a>
+    <a href="../index.html" class="project-nav-name">Max Zhaoyi Wang</a>
+  </nav>
+
+  <div class="project-hero" style="aspect-ratio: 2 / 1;">
+    <img src="../images/wires-or-storage-cover.png" alt="Wires or Storage? Title slide: power plants, a city and a data center connected by transmission lines, with the congested line in red" style="object-position: center top;">
+  </div>
+
+  <div class="project-header">
+    <h1>Wires or Storage?</h1>
+    <div class="project-header-meta">
+      <div class="meta-row">
+        <span class="meta-label">Subtitle</span>
+        <span class="meta-value">Cost Allocation and the Investment Bias in Relieving Transmission Congestion</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Category</span>
+        <span class="meta-value">Energy · Power · AI — Grid Economics &amp; Market Design</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Course</span>
+        <span class="meta-value">ES 215 Physical and Economical Operations of Sustainable Energy Systems · Prof. Le Xie · Harvard University</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Year</span>
+        <span class="meta-value">Fall 2026</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Individual project · 24-hour DC optimal power flow model (Python, HiGHS) · Market design · Interactive web presentation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <div class="project-section">
+      <p class="section-label">Overview</p>
+      <div class="section-text">
+        <p>When a new data center congests a transmission line, the grid can relieve it in two ways: build a bigger line, or place a battery behind the constraint. The two can do the same physical job, but they are paid very differently. A line enters a utility’s rate base and earns a regulated return; a battery usually lives on the market and earns only the price spread it captures.</p>
+        <p>This project asks whether that difference in pay, rather than cost, decides what gets built, and which market rule would fix it. It builds on Zhang, Kumar and Xie (2024), <em>The Transmission Value of Energy Storage and Fundamental Limitations</em>, moves from a two-bus model to the PJM five-bus test system, and applies the result to data-center-driven transmission in Northern Virginia.</p>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="wires-or-storage/index.html" target="_blank" rel="noopener">Open the interactive presentation ↗</a>
+        <a class="cta ghost" href="https://claude.ai/artifact/8Qvn4TxBVE2nPZtgYcutEp" target="_blank" rel="noopener">Same presentation on Claude ↗</a>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <p class="section-label">Key Findings</p>
+      <ol class="findings">
+        <li><span>01</span><p><b>Mean-flow test.</b> Storage can replace line capacity only while the line’s average daily flow stays below its limit (Theorem 3). A flat data-center load raises the average, so past about 83 MW in the model no battery of any size helps.</p></li>
+        <li><span>02</span><p><b>Equal relief, different prices.</b> Sized to do the same job, the line holds the load pocket at $10/MWh, while storage leaves it at $11.76 ($10 ÷ 85% round-trip efficiency) for most of the day.</p></li>
+        <li><span>03</span><p><b>Knife edge.</b> A merchant battery’s revenue peaks before full relief and collapses once the price spread closes, so a profit-maximizing investor stops short of solving the problem.</p></li>
+        <li><span>04</span><p><b>Relief auction (D3).</b> Lines and batteries bid for the same relief product after the mean-flow screen; the winner gets a fixed payment, and the load that caused the need pays under take-or-pay.</p></li>
+        <li><span>05</span><p><b>Results.</b> In the model, D3 saves about $8.0M a year on a 60-mile constraint and turns storage payback from never to about 8.6 years. In PJM, Maryland’s $789M share of the 2024 transmission window shows who pays today, and AEP Ohio’s data-center tariff cut about 30 GW of inquiries to 13 GW of formal requests.</p></li>
+      </ol>
+    </div>
+
+    <div class="project-section">
+      <p class="section-label">Interactive Presentation</p>
+      <div class="section-text">
+        <p>The final presentation is a scroll-based web page with a congestion map, the model’s charts, and six exercises in which visitors play a stakeholder: the data-center developer, transmission owner, grid planner, storage investor, policymaker and ratepayer advocate.</p>
+      </div>
+      <div class="map-embed-wrap deck-embed">
+        <iframe src="wires-or-storage/index.html" title="Wires or Storage? interactive presentation" loading="lazy"></iframe>
+        <p class="img-caption">Scroll or use the arrow keys inside the frame. For the full experience, open it in a new tab.</p>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <p class="section-label">Selected Slides</p>
+      <div class="img-full">
+        <img src="../images/wires-or-storage/congestion-map.png" alt="Map of 2024 transmission congestion costs by RTO/ISO in the United States, styled as a GIS map view with layers, legend and attribute table">
+        <p class="img-caption">Transmission congestion costs by RTO/ISO, 2024. Source: Grid Strategies, from market-monitor reports.</p>
+      </div>
+      <div class="img-full">
+        <img src="../images/wires-or-storage/outline.png" alt="Outline slide with three colour blocks: question and analysis, mechanism and case, results">
+        <p class="img-caption">Structure of the talk and the report: question and analysis, mechanism and case, results.</p>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Grid Economics</span>
+        <span class="tag">Market Design</span>
+        <span class="tag">Energy Storage</span>
+        <span class="tag">Transmission Planning</span>
+        <span class="tag">Data Centers</span>
+        <span class="tag">DC-OPF</span>
+        <span class="tag">Python</span>
+        <span class="tag">Interactive Web</span>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="aerroterra.html" class="next-project">
+    <div>
+      <p class="next-label">Next Project</p>
+      <p class="next-title">AerroTerra →</p>
+    </div>
+  </a>
+
+</body>
+</html>

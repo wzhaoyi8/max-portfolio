@@ -224,6 +224,40 @@ nav {
   color: var(--muted);
 }
 
+/* ── Sector (e.g., Energy · Power · AI) ── */
+.sector {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--pad) 0;
+}
+.sector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.sector-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.sector-desc {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sector .projects {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 768px) {
+  .sector { padding-left: 0; padding-right: 0; }
+  .sector-head { padding-left: var(--pad); padding-right: var(--pad); }
+}
+
 /* ── Footer ── */
 footer {
   max-width: var(--max-width);
