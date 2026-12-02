@@ -1,0 +1,122 @@
+{
+ "aerroterra": {
+  "thumb": "images/score/aerroterra-thumb.webp",
+  "cover": "images/score/aerroterra-cover.webp"
+ },
+ "addis-ababa": {
+  "thumb": "images/score/addis-ababa-thumb.webp",
+  "cover": "images/score/addis-ababa-cover.webp"
+ },
+ "on-soil": {
+  "thumb": "images/score/on-soil-thumb.webp",
+  "cover": "images/score/on-soil-cover.webp",
+  "pages": [
+   "images/score/on-soil/01.webp",
+   "images/score/on-soil/02.webp"
+  ]
+ },
+ "eckel-art-enclave": {
+  "thumb": "images/score/eckel-art-enclave-thumb.webp",
+  "cover": "images/score/eckel-art-enclave-cover.webp",
+  "pages": [
+   "images/score/eckel-art-enclave/01.webp",
+   "images/score/eckel-art-enclave/02.webp",
+   "images/score/eckel-art-enclave/03.webp",
+   "images/score/eckel-art-enclave/04.webp",
+   "images/score/eckel-art-enclave/05.webp"
+  ]
+ },
+ "il-symbiotico-museo": {
+  "thumb": "images/score/il-symbiotico-museo-thumb.webp",
+  "cover": "images/score/il-symbiotico-museo-cover.webp",
+  "pages": [
+   "images/score/il-symbiotico-museo/01.webp",
+   "images/score/il-symbiotico-museo/02.webp",
+   "images/score/il-symbiotico-museo/03.webp",
+   "images/score/il-symbiotico-museo/04.webp",
+   "images/score/il-symbiotico-museo/05.webp"
+  ]
+ },
+ "nature-sanctum": {
+  "thumb": "images/score/nature-sanctum-thumb.webp",
+  "cover": "images/score/nature-sanctum-cover.webp"
+ },
+ "colo-coffee": {
+  "thumb": "images/score/colo-coffee-thumb.webp",
+  "cover": "images/score/colo-coffee-cover.webp",
+  "pages": [
+   "images/score/colo-coffee/01.webp",
+   "images/score/colo-coffee/02.webp",
+   "images/score/colo-coffee/03.webp",
+   "images/score/colo-coffee/04.webp"
+  ]
+ },
+ "supergraphic-erie-canal": {
+  "thumb": "images/score/supergraphic-erie-canal-thumb.webp",
+  "cover": "images/score/supergraphic-erie-canal-cover.webp",
+  "pages": [
+   "images/score/supergraphic-erie-canal/01.webp",
+   "images/score/supergraphic-erie-canal/02.webp",
+   "images/score/supergraphic-erie-canal/03.webp"
+  ]
+ },
+ "rwanda-odyssey": {
+  "thumb": "images/score/rwanda-odyssey-thumb.webp",
+  "cover": "images/score/rwanda-odyssey-cover.webp",
+  "pages": [
+   "images/score/rwanda-odyssey/01.webp",
+   "images/score/rwanda-odyssey/02.webp"
+  ]
+ },
+ "kairalooro-school": {
+  "thumb": "images/score/kairalooro-school-thumb.webp",
+  "cover": "images/score/kairalooro-school-cover.webp",
+  "pages": [
+   "images/score/kairalooro-school/01.webp"
+  ]
+ },
+ "hope-for-life-kigali": {
+  "thumb": "images/score/hope-for-life-kigali-thumb.webp",
+  "cover": "images/score/hope-for-life-kigali-cover.webp",
+  "pages": [
+   "images/score/hope-for-life-kigali/01.webp"
+  ]
+ },
+ "self-build-kunshan": {
+  "thumb": "images/score/self-build-kunshan-thumb.webp",
+  "cover": "images/score/self-build-kunshan-cover.webp",
+  "pages": [
+   "images/score/self-build-kunshan/01.webp"
+  ]
+ },
+ "have-a-good-sleep": {
+  "thumb": "images/score/have-a-good-sleep-thumb.webp",
+  "cover": "images/score/have-a-good-sleep-cover.webp",
+  "pages": [
+   "images/score/have-a-good-sleep/01.webp"
+  ]
+ },
+ "robotic-low-relief": {
+  "cover": "images/score/robotic-low-relief-cover.webp",
+  "thumb": "images/score/robotic-low-relief-thumb.webp"
+ },
+ "latent-kiln": {
+  "cover": "images/score/latent-kiln-cover.webp",
+  "thumb": "images/score/latent-kiln-thumb.webp"
+ },
+ "lotus": {
+  "cover": "images/score/lotus-cover.webp",
+  "thumb": "images/score/lotus-thumb.webp"
+ },
+ "newhouse": {
+  "cover": "images/score/newhouse-cover.webp",
+  "thumb": "images/score/newhouse-thumb.webp"
+ },
+ "wires-or-storage": {
+  "cover": "images/score/wires-or-storage-cover.webp",
+  "thumb": "images/score/wires-or-storage-thumb.webp"
+ },
+ "geometry-as-function": {
+  "cover": "images/score/geometry-as-function-cover.webp"
+ }
+}

@@ -186,8 +186,8 @@
   width: 100%;
   aspect-ratio: 16 / 7;
   margin-top: 2rem;
-  background: #ede9e2;
-  border: 1px dashed #c8c2ba;
+  background: var(--hover-bg);
+  border: 1px dashed var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -196,7 +196,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a09890;
+  color: var(--muted);
   text-align: center;
   padding: 0 2rem;
 }
@@ -299,3 +299,18 @@
   .project-header { grid-template-columns: 1fr; gap: 1.5rem; }
   .img-grid-2, .img-grid-3 { grid-template-columns: 1fr; }
 }
+
+/* ── Portfolio pages shown in order (projects without a written page) ── */
+.pdf-pages { display: flex; flex-direction: column; gap: clamp(1rem, 2.5vw, 2rem); margin-top: 1.5rem; }
+.pdf-pages img { width: 100%; height: auto; object-fit: contain; border: 1px solid var(--border); background: #fff; }
+.pdf-pages.half { max-width: 760px; }
+.ext-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 2px;
+}
+.ext-link:hover { opacity: 0.6; }
