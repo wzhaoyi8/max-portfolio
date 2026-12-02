@@ -77,29 +77,6 @@
       display: block;
     }
 
-    /* ── Skills ── */
-    .about-skills {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: clamp(3rem, 5vw, 4.5rem) var(--pad);
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem 3rem;
-    }
-    .skill-group-label {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-    .skill-items {
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
     /* ── Open To ── */
     .about-open {
       max-width: var(--max-width);
@@ -257,64 +234,7 @@
       line-height: 1.6;
     }
 
-    /* ── Research ── */
-    .about-research {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: clamp(2rem, 3.5vw, 3rem) var(--pad);
-      border-bottom: 1px solid var(--border);
-    }
-    .research-label {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .research-entries {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-    .research-entry {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem 2rem;
-      align-items: baseline;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .research-entry:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .research-title {
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--text);
-      padding-bottom: 1px;
-      transition: opacity 0.2s;
-      display: inline;
-    }
-    .research-title:hover { opacity: 0.5; }
-    .research-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 0.3rem;
-      line-height: 1.6;
-    }
-    .research-tag {
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* ── Work Experience ── */
+    /* ── Resume sections ── */
     .about-work {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -326,25 +246,25 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 2rem;
+      margin-bottom: 0.5rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
     }
     .work-entries { display: flex; flex-direction: column; }
     .work-entry {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 150px 1fr;
       gap: 2rem;
       align-items: start;
-      padding: 2rem 0;
+      padding: 1.75rem 0;
       border-bottom: 1px solid var(--border);
     }
-    .work-entry:last-child { border-bottom: none; }
+    .work-entry:last-child { border-bottom: none; padding-bottom: 0; }
     .work-years {
       font-size: 11px;
       letter-spacing: 0.06em;
       color: var(--muted);
-      padding-top: 0.1rem;
+      padding-top: 0.15rem;
       white-space: nowrap;
     }
     .work-role {
@@ -357,47 +277,27 @@
       font-size: 12px;
       letter-spacing: 0.03em;
       color: var(--muted);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
     }
-    .work-note {
+    .work-bullets { list-style: none; max-width: 680px; }
+    .work-bullets li {
+      position: relative;
+      padding-left: 1.1rem;
       font-size: 13px;
+      line-height: 1.7;
       color: var(--text);
-      line-height: 1.75;
-      max-width: 560px;
+      margin-bottom: 0.4rem;
     }
-    .work-deliverables {
-      margin-top: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .work-item {
-      padding: 0.8rem 1rem;
-      border-left: 2px solid var(--border);
-      background: var(--hover-bg);
-    }
-    .work-item-tag {
-      font-size: 10px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+    .work-bullets li:last-child { margin-bottom: 0; }
+    .work-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
       color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-    .work-item-desc {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .work-item img {
-      margin-top: 0.85rem;
-      width: 100%;
-      max-width: 520px;
-      border: 1px solid var(--border);
-      display: block;
     }
     .work-project-link {
       display: inline-block;
-      margin-top: 1rem;
+      margin-top: 0.9rem;
       font-size: 10px;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -408,22 +308,39 @@
       transition: color 0.2s, border-color 0.2s;
     }
     .work-project-link:hover { color: var(--text); border-color: var(--text); }
+    .awards-list { padding-top: 1.5rem; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem 3rem;
+      padding-top: 1.75rem;
+    }
+    .skill-group-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .skill-items {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text);
+    }
 
     /* ── Responsive ── */
     @media (max-width: 860px) {
       .about-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
       .about-photo { position: static; max-width: 260px; }
-      .about-skills { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
       .about-open { grid-template-columns: 1fr; gap: 1rem; }
       .about-contact .contact-row { flex-direction: column; gap: 0.25rem; }
       .edu-entry { grid-template-columns: 90px 1fr; gap: 1.25rem; }
-      .research-entry { grid-template-columns: 1fr; gap: 0.4rem; }
-      .research-tag { text-align: left; }
       .work-entry { grid-template-columns: 1fr; gap: 0.4rem; }
       .work-years { padding-top: 0; }
     }
     @media (max-width: 560px) {
-      .about-skills { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
       .about-cta { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
       .vision-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .edu-entry { grid-template-columns: 1fr; gap: 0.3rem; }
@@ -474,7 +391,7 @@
         <div class="edu-entry">
           <span class="edu-years">2025 — 2027</span>
           <div class="edu-body">
-            <p class="edu-degree">Master of Design (MDes)</p>
+            <p class="edu-degree">Master in Design Studies (MDes)</p>
             <p class="edu-school">Harvard University, Graduate School of Design — Cambridge, MA</p>
             <p class="edu-note">Ecologies + Real Estate &amp; Sustainability</p>
           </div>
@@ -485,7 +402,7 @@
           <div class="edu-body">
             <p class="edu-degree">Bachelor of Architecture (B.Arch), 5-year</p>
             <p class="edu-school">Syracuse University, School of Architecture — Syracuse, NY</p>
-            <p class="edu-note">GPA 3.75 / 4.0 &nbsp;·&nbsp; Dean's List &nbsp;·&nbsp; Study Abroad: Florence &amp; London, 2024</p>
+            <p class="edu-note">GPA 3.85 / 4.0 &nbsp;·&nbsp; James A. Britton Memorial Award &nbsp;·&nbsp; Highest Distinction for Thesis &nbsp;·&nbsp; Study Abroad: Florence &amp; London, 2024</p>
           </div>
         </div>
 
@@ -649,303 +566,172 @@
       </div>
     </section>
 
-    <!-- ── Skills ── -->
-    <section class="about-skills">
-      <div>
-        <p class="skill-group-label">Computational Design</p>
-        <div class="skill-items">
-          Rhino · Grasshopper<br>
-          Revit · ArcGIS<br>
-          Python · PyTorch<br>
-          Computer Vision
+    <section class="about-work">
+      <p class="work-label">Experience</p>
+      <div class="work-entries">
+        <div class="work-entry">
+          <span class="work-years">Sep 2026 — Now</span>
+          <div class="work-body">
+            <p class="work-role">Building Technology &amp; Resources Intern</p>
+            <p class="work-company">Built Environment Plus · Boston, MA</p>
+            <ul class="work-bullets">
+              <li>Coordinate with architects, engineers, and owners across Greater Boston to document high-performance building projects, tracking electrification, EUI, and HVAC data in a structured project database.</li>
+              <li>Research and write net-zero and high-performance building spotlights for the Connects platform and newsletter, connecting practices to student design studios.</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Fabrication</p>
-        <div class="skill-items">
-          Ceramic Slip Casting<br>
-          Robotic Toolpath (KUKA)<br>
-          3D Printing<br>
-          TPMS Mould Design
+        <div class="work-entry">
+          <span class="work-years">2025 — Now</span>
+          <div class="work-body">
+            <p class="work-role">Founder &amp; Project Lead</p>
+            <p class="work-company">AerroTerra — Building Climate Tech · Harvard Innovation Labs, Cambridge, MA</p>
+            <ul class="work-bullets">
+              <li>Led development of a climate-tech façade system from concept to prototype, coordinating research, fabrication, and stakeholder feedback to support implementation.</li>
+              <li>Used Rhino, Grasshopper, and Python to develop modular geometries for passive cooling, planting, and scalable fabrication.</li>
+              <li>Secured research funding from the Harvard Office for Sustainability and the Salata Institute; advanced the project to provisional patent-pending status and Harvard PIC Semifinalist recognition.</li>
+            </ul>
+            <a href="projects/aerroterra.html" class="work-project-link">View project ↗</a>
+          </div>
         </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Interactive Media</p>
-        <div class="skill-items">
-          TouchDesigner<br>
-          Generative Visuals<br>
-          Creative Coding<br>
-          P5.js · WebGL
+        <div class="work-entry">
+          <span class="work-years">Jun — Aug 2026</span>
+          <div class="work-body">
+            <p class="work-role">Mayoral Fellow — Planning &amp; Community Development</p>
+            <p class="work-company">City of Salem, MA — Office of Mayor Dominick Pangallo · Salem, MA</p>
+            <ul class="work-bullets">
+              <li>Selected as one of eight 2026 Just City Mayoral Fellows nationally (Harvard GSD Just City Lab); embedded in the Department of Planning &amp; Community Development advising the Mayor's anti-displacement initiative for The Point neighborhood.</li>
+              <li>Owned a battery energy storage (BESS) zoning amendment and delivered it ahead of a state deadline, defining permitting tiers, setbacks, and safety standards; benchmarked a dozen peer jurisdictions into a framework adopted by the city's planning working group.</li>
+              <li>Designed a quantitative displacement early-warning system spanning housing-market, demographic, and economic indicators, modeled on the City of Boston's Residential Displacement Risk Map methodology, with a Python agent that refreshes Census data automatically.</li>
+              <li>Built a threshold-and-trigger framework that converts monitoring data into automated risk flags and predefined policy responses, enabling staff to act before displacement accelerates.</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Building Systems</p>
-        <div class="skill-items">
-          Digital Twin Architecture<br>
-          Sensor Network Design<br>
-          HVAC Optimisation<br>
-          Building Performance
+        <div class="work-entry">
+          <span class="work-years">Jan — May 2026</span>
+          <div class="work-body">
+            <p class="work-role">ESG Research Assistant</p>
+            <p class="work-company">Harvard University · Cambridge, MA</p>
+            <ul class="work-bullets">
+              <li>Analyzed Scope 1, 2, and 3 emissions, energy, water, waste, and climate-risk data across commercial real estate portfolios, including NNN REIT and Kilroy Realty.</li>
+              <li>Evaluated ESG disclosures against TCFD, GRESB, GRI, and SASB; identified gaps in tenant data coverage, Scope 3 accounting, resilience reporting, and KPI alignment.</li>
+              <li>Synthesized findings into reports and presentation materials to support sustainability assessments and recommendations.</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Research &amp; Analysis</p>
-        <div class="skill-items">
-          Patent Filing (Pending)<br>
-          Financial Modelling · DCF<br>
-          ESG Analytics<br>
-          LCA · MFA
+        <div class="work-entry">
+          <span class="work-years">May — Sep 2024</span>
+          <div class="work-body">
+            <p class="work-role">Computational Design Intern</p>
+            <p class="work-company">RoboticPlus.AI · Shanghai, China</p>
+            <ul class="work-bullets">
+              <li>Reduced GRC mold demand for the Orbit project from 2,000 sqm to 300 sqm, cutting material waste by 85% and improving fabrication efficiency by 40%.</li>
+              <li>Built Rhino and Grasshopper workflows to rationalize freeform panel systems for robotic fabrication and GRC mold production.</li>
+              <li>Produced technical documentation and visual analyses to support constructability reviews, coordination, and fabrication workflows.</li>
+            </ul>
+            <a href="projects/lotus-roboticplus.html" class="work-project-link">View project ↗</a>
+          </div>
         </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Recognition</p>
-        <div class="skill-items">
-          Harvard President's Innovation<br>
-          Challenge — Semifinalist<br>
-          Asian Design Award — Gold<br>
-          LEED Green Associate
+        <div class="work-entry">
+          <span class="work-years">Sep 2024 — Jan 2025</span>
+          <div class="work-body">
+            <p class="work-role">Interior Design Assistant &amp; Web Developer</p>
+            <p class="work-company">CMLA · Los Angeles, CA</p>
+            <ul class="work-bullets">
+              <li>Built interactive web materials to archive and communicate architectural work and project narratives.</li>
+              <li>Produced drawings and visual materials for private residential commissions, supporting design presentation and client communication.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="work-entry">
+          <span class="work-years">Jan 2023 — Dec 2024</span>
+          <div class="work-body">
+            <p class="work-role">Landscape Design Intern &amp; Research Assistant</p>
+            <p class="work-company">General Architectural Collaborative · Kigali, Rwanda</p>
+            <ul class="work-bullets">
+              <li>Developed landscape models and drawings for the Kigali Hope School project using GIS data, site measurements, and contractor drawings.</li>
+              <li>Coordinated drawing revisions and project documentation to support communication with the construction team.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Work Experience ── -->
     <section class="about-work">
-      <p class="work-label">Work Experience</p>
+      <p class="work-label">Research</p>
       <div class="work-entries">
-
-        <!-- Built Environment Plus -->
         <div class="work-entry">
-          <span class="work-years">2026 — Now</span>
+          <span class="work-years">Sep — Dec 2025</span>
           <div class="work-body">
-            <p class="work-role">Researcher</p>
-            <p class="work-company">Built Environment Plus · City of Salem, MA</p>
-            <p class="work-note">Research and publish industry–academia connections on the connects.build platform, matching built environment firms to student design studios across Greater Boston. Compile spotlights, newsletters, and project profiles bridging practice and education.</p>
-            <div class="work-deliverables">
-              <div class="work-item">
-                <p class="work-item-tag">Company Connections & Project Spotlights</p>
-                <p class="work-item-desc">Research net-zero and high-performance buildings across Greater Boston — sourcing photography, writing technical descriptions, and publishing firm–project profiles on connects.build. Match built environment practices to student design studios and curate a growing searchable archive bridging industry and academia.</p>
-                <img src="about/be-plus-cms.webp" alt="Built Environment Plus content management — published company connections">
-              </div>
-            </div>
+            <p class="work-role">ML Research &amp; Full-Stack Developer</p>
+            <p class="work-company">Latent Kiln — Harvard GSD Machine Aesthetics · Cambridge, MA</p>
+            <ul class="work-bullets">
+              <li>Trained 5 independent image classifiers (ViT-B/32 and ResNet-18) using PyTorch transfer learning on 4,000+ ceramic artifacts sourced via the Victoria &amp; Albert Museum API, achieving 94–100% classification accuracy across 6 global cultural axes.</li>
+              <li>Built an end-to-end ML pipeline: automated data collection, background removal (rembg), edge detection (Canny), depth map generation (ZoeDepth), and multi-modal model training across texture, silhouette, grayscale, and volumetric dimensions.</li>
+              <li>Exported trained models via TorchScript JIT and integrated them into a React/TypeScript web application enabling sketch-to-search and morphological navigation of the ceramic archive.</li>
+            </ul>
+            <a href="projects/latent-kiln.html" class="work-project-link">View project ↗</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- City of Salem -->
+    <section class="about-work">
+      <p class="work-label">Leadership</p>
+      <div class="work-entries">
         <div class="work-entry">
-          <span class="work-years">2026</span>
+          <span class="work-years">Jan 2025 — Now</span>
           <div class="work-body">
-            <p class="work-role">Policy Intern</p>
-            <p class="work-company">City of Salem Mayor's Office · Salem, MA</p>
-            <p class="work-note">Drafted Salem's first BESS zoning ordinance under 225 CMR 29, and built a Python-automated early-warning system for residential displacement risk — a locally deployed agent that auto-fetches Census data, ingests manual city records, and outputs tract-level risk scores for housing policy review.</p>
-            <div class="work-deliverables">
-              <div class="work-item">
-                <p class="work-item-tag">BESS Zoning Ordinance — Draft</p>
-                <p class="work-item-desc">Benchmarked 6 peer municipalities, synthesised the DOER model bylaw and 225 CMR 29 baseline standards, and drafted siting, setback, and fire-safety provisions for Salem's first clean energy storage ordinance.</p>
-              </div>
-              <div class="work-item">
-                <p class="work-item-tag">Displacement Risk Monitoring Tool</p>
-                <p class="work-item-desc">A locally deployed Python agent and decision-support system for residential displacement risk across 9 Salem census tracts (44,795 residents). The agent auto-fetches 11 Census ACS indicators via the Census API on every run; city-access datasets — eviction filings, RAFT emergency rental cases, subsidized housing expiry dates — are staged in a local folder and ingested automatically. It normalizes, weights, and aggregates 17 measures across three domains, outputting tract-level risk scores any City staffer can regenerate without touching the formula. The Point scored 100/100, 21 points above any other tract — confirmed by City planning staff and the Mayor's policy team as matching neighborhood-level reality.</p>
-                <div class="work-dms-diagram" style="margin-top:1.25rem;overflow-x:auto;-webkit-overflow-scrolling:touch;">
-<svg viewBox="0 0 760 465" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;">
-
-  <!-- ── SYSTEM LABEL ── -->
-  <text x="380" y="13" text-anchor="middle" font-size="7" letter-spacing="0.13em" fill="#aaaaaa">SALEM DISPLACEMENT MONITORING SYSTEM  ·  9 TRACTS  ·  44,795 RESIDENTS  ·  AUGUST 2026</text>
-
-  <!-- ── DATA SOURCES: 8 pills ── -->
-  <!-- Census ACS: auto-fetched via Census API (blue tint) -->
-  <rect x="15"  y="20" width="84" height="17" rx="2" fill="#eef3fc" stroke="#a8c0e8" stroke-width="0.8"/><text x="57"  y="29.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#5070b0">Census ACS</text><text x="57" y="35.5" text-anchor="middle" font-size="5" letter-spacing="0.09em" fill="#88a8d8">AUTO</text>
-  <!-- Manual / city-access sources -->
-  <rect x="105" y="20" width="84" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="147" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">HUD Housing</text>
-  <rect x="195" y="20" width="84" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="237" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">HUD CHAS</text>
-  <rect x="285" y="20" width="88" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="329" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">HUD/USPS Vacancy</text>
-  <rect x="379" y="20" width="80" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="419" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">City Permits</text>
-  <rect x="465" y="20" width="84" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="507" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">City Assessor</text>
-  <rect x="555" y="20" width="80" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="595" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">STR Registry</text>
-  <rect x="641" y="20" width="104" height="17" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.8"/><text x="693" y="31.5" text-anchor="middle" font-size="6.5" letter-spacing="0.05em" fill="#888">Rental Registry</text>
-
-  <!-- ── CONNECTORS: sources → agent band → 3 verticals to domains ── -->
-  <line x1="57"  y1="37" x2="57"  y2="42" stroke="#a8c0e8" stroke-width="0.6"/>
-  <line x1="147" y1="37" x2="147" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="237" y1="37" x2="237" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="329" y1="37" x2="329" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="419" y1="37" x2="419" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="507" y1="37" x2="507" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="595" y1="37" x2="595" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <line x1="693" y1="37" x2="693" y2="42" stroke="#e0dedd" stroke-width="0.6"/>
-  <!-- PYTHON AGENT processing band -->
-  <rect x="15" y="42" width="730" height="15" rx="2" fill="#eef3fc" stroke="#a8c0e8" stroke-width="0.7"/>
-  <text x="380" y="52.5" text-anchor="middle" font-size="6.5" letter-spacing="0.12em" fill="#6080c0">PYTHON AGENT  ·  AUTO-FETCH CENSUS API  ·  INGEST MANUAL FILES  ·  NORMALIZE  ·  VALIDATE</text>
-  <!-- Three verticals from agent band to domain boxes (tops at y=58) -->
-  <line x1="129" y1="57" x2="129" y2="58" stroke="#c4a882" stroke-width="0.9"/>
-  <line x1="371" y1="57" x2="371" y2="58" stroke="#9cbec6" stroke-width="0.9"/>
-  <line x1="622" y1="57" x2="622" y2="58" stroke="#a0b890" stroke-width="0.9"/>
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- DOMAIN BOX 1: VULNERABILITY (x=15, w=228) -->
-  <!-- ══════════════════════════════════════════ -->
-  <rect x="15" y="58" width="228" height="198" rx="2" fill="none" stroke="#c4a882" stroke-width="1"/>
-  <rect x="15" y="58" width="228" height="25" rx="2" fill="#f9f3ec" stroke="none"/>
-  <rect x="15" y="74" width="228" height="9"  fill="#f9f3ec" stroke="none"/>
-  <text x="27"  y="73" font-size="7.5" letter-spacing="0.09em" fill="#b08060">VULNERABILITY</text>
-  <text x="233" y="73" text-anchor="end" font-size="9" letter-spacing="0.04em" fill="#b08060" font-weight="500">× 0.4</text>
-  <!-- 8 measures -->
-  <text x="27" y=" 99" font-size="7.5" fill="#666">Renter share</text>
-  <text x="27" y="115" font-size="7.5" fill="#666">Cost burden</text>
-  <text x="27" y="131" font-size="7.5" fill="#666">People of colour share</text>
-  <text x="27" y="147" font-size="7.5" fill="#666">Senior renter share</text>
-  <text x="27" y="163" font-size="7.5" fill="#666">Long-tenure renters</text>
-  <text x="27" y="179" font-size="7.5" fill="#666">Overcrowding</text>
-  <text x="27" y="195" font-size="7.5" fill="#666">Low-income assisted HH</text>
-  <text x="27" y="211" font-size="7.5" fill="#666">Severely burdened renters</text>
-  <text x="129" y="246" text-anchor="middle" font-size="7" letter-spacing="0.09em" fill="#c4a882">8 MEASURES</text>
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- DOMAIN BOX 2: MARKET PRESSURE (x=257, w=228) -->
-  <!-- ══════════════════════════════════════════ -->
-  <rect x="257" y="58" width="228" height="198" rx="2" fill="none" stroke="#9cbec6" stroke-width="1"/>
-  <rect x="257" y="58" width="228" height="25" rx="2" fill="#e8f2f4" stroke="none"/>
-  <rect x="257" y="74" width="228" height="9"  fill="#e8f2f4" stroke="none"/>
-  <text x="269" y="73" font-size="7.5" letter-spacing="0.09em" fill="#6898a0">MARKET PRESSURE</text>
-  <text x="475" y="73" text-anchor="end" font-size="9" letter-spacing="0.04em" fill="#6898a0" font-weight="500">× 0.4</text>
-  <!-- 6 measures -->
-  <text x="269" y=" 99" font-size="7.5" fill="#666">Home value vs assessed value</text>
-  <text x="269" y="115" font-size="7.5" fill="#666">Building permit activity</text>
-  <text x="269" y="131" font-size="7.5" fill="#666">Short-term rental growth</text>
-  <text x="269" y="147" font-size="7.5" fill="#666">Registered rent levels</text>
-  <text x="269" y="163" font-size="7.5" fill="#666">Sale price / assessed ratio</text>
-  <text x="269" y="179" font-size="7.5" fill="#666">Parcel ownership turnover</text>
-  <text x="371" y="246" text-anchor="middle" font-size="7" letter-spacing="0.09em" fill="#9cbec6">6 MEASURES</text>
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- DOMAIN BOX 3: DIRECT SIGNALS (x=499, w=246) -->
-  <!-- ══════════════════════════════════════════ -->
-  <rect x="499" y="58" width="246" height="198" rx="2" fill="none" stroke="#a0b890" stroke-width="1"/>
-  <rect x="499" y="58" width="246" height="25" rx="2" fill="#eaf2e4" stroke="none"/>
-  <rect x="499" y="74" width="246" height="9"  fill="#eaf2e4" stroke="none"/>
-  <text x="511" y="73" font-size="7.5" letter-spacing="0.09em" fill="#6a8a60">DIRECT SIGNALS</text>
-  <text x="735" y="73" text-anchor="end" font-size="9" letter-spacing="0.04em" fill="#6a8a60" font-weight="500">× 0.2</text>
-  <!-- 3 measures + note -->
-  <text x="511" y=" 99" font-size="7.5" fill="#666">Residential vacancy rate</text>
-  <text x="511" y="115" font-size="7.5" fill="#666">Household turnover</text>
-  <text x="511" y="131" font-size="7.5" fill="#666">Households behind on rent</text>
-  <text x="511" y="157" font-size="7"   fill="#aaa" font-style="italic">Fastest-moving signals —</text>
-  <text x="511" y="170" font-size="7"   fill="#aaa" font-style="italic">housing events before they</text>
-  <text x="511" y="183" font-size="7"   fill="#aaa" font-style="italic">become eviction filings.</text>
-  <text x="511" y="199" font-size="7"   fill="#aaa" font-style="italic">Quarterly HUD/USPS update.</text>
-  <text x="622" y="246" text-anchor="middle" font-size="7" letter-spacing="0.09em" fill="#a0b890">3 MEASURES</text>
-
-  <!-- ── CONNECTORS: domains → formula ── -->
-  <line x1="129" y1="256" x2="129" y2="268" stroke="#e0dedd" stroke-width="0.7"/>
-  <line x1="371" y1="256" x2="371" y2="268" stroke="#e0dedd" stroke-width="0.7"/>
-  <line x1="622" y1="256" x2="622" y2="268" stroke="#e0dedd" stroke-width="0.7"/>
-  <line x1="129" y1="268" x2="622" y2="268" stroke="#e0dedd" stroke-width="0.7"/>
-  <line x1="380" y1="268" x2="380" y2="277" stroke="#e0dedd" stroke-width="0.7"/>
-
-  <!-- ── FORMULA BAND ── -->
-  <rect x="60" y="277" width="640" height="46" rx="2" fill="#f7f6f3" stroke="#e0dedd" stroke-width="0.8"/>
-  <text x="380" y="294" text-anchor="middle" font-size="7" letter-spacing="0.1em" fill="#aaaaaa">MIN-MAX RESCALING  ·  17 SCORED MEASURES  ·  WEIGHTED SUM</text>
-  <text x="380" y="313" text-anchor="middle" font-size="8.5" fill="#444">Risk  =  0.4 × Vulnerability  +  0.4 × Market Pressure  +  0.2 × Direct Signals</text>
-
-  <!-- ── CONNECTOR: formula → tracts ── -->
-  <line x1="380" y1="323" x2="380" y2="338" stroke="#e0dedd" stroke-width="0.7"/>
-  <text x="380" y="350" text-anchor="middle" font-size="7" letter-spacing="0.13em" fill="#aaaaaa">RISK SCORE BY CENSUS TRACT</text>
-
-  <!-- ── OUTPUT: 9 CENSUS TRACTS (actual Summer 2026 scores) ── -->
-  <!-- HIGH: 204300/100, 204600/50, 204701/47 | WATCH: 204702/43, 204400/42 | STABLE: 204200/46, 204101/32, 204102/31, 204500/29 -->
-
-  <!-- 204300 — THE POINT — 100 — HIGH -->
-  <rect x="15"  y="356" width="74" height="40" rx="2" fill="#fdf0f0" stroke="#d08080" stroke-width="1"/>
-  <text x="52"  y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#c07070">THE POINT</text>
-  <text x="52"  y="380" text-anchor="middle" font-size="12" fill="#c07070" font-weight="700">100</text>
-  <text x="52"  y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#c07070">HIGH</text>
-
-  <!-- 204600 — 50 — HIGH -->
-  <rect x="96"  y="356" width="74" height="40" rx="2" fill="#fdf0f0" stroke="#d08080" stroke-width="1"/>
-  <text x="133" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#c07070">204600</text>
-  <text x="133" y="380" text-anchor="middle" font-size="12" fill="#c07070" font-weight="700">50</text>
-  <text x="133" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#c07070">HIGH</text>
-
-  <!-- 204701 — 47 — HIGH -->
-  <rect x="177" y="356" width="74" height="40" rx="2" fill="#fdf0f0" stroke="#d08080" stroke-width="1"/>
-  <text x="214" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#c07070">204701</text>
-  <text x="214" y="380" text-anchor="middle" font-size="12" fill="#c07070" font-weight="700">47</text>
-  <text x="214" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#c07070">HIGH</text>
-
-  <!-- 204702 — 43 — WATCH -->
-  <rect x="258" y="356" width="74" height="40" rx="2" fill="#fdf5e8" stroke="#c4a050" stroke-width="1"/>
-  <text x="295" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#b09040">204702</text>
-  <text x="295" y="380" text-anchor="middle" font-size="12" fill="#b09040" font-weight="700">43</text>
-  <text x="295" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#b09040">WATCH</text>
-
-  <!-- 204400 — 42 — WATCH -->
-  <rect x="339" y="356" width="74" height="40" rx="2" fill="#fdf5e8" stroke="#c4a050" stroke-width="1"/>
-  <text x="376" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#b09040">204400</text>
-  <text x="376" y="380" text-anchor="middle" font-size="12" fill="#b09040" font-weight="700">42</text>
-  <text x="376" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#b09040">WATCH</text>
-
-  <!-- 204200 — 46 — STABLE -->
-  <rect x="420" y="356" width="74" height="40" rx="2" fill="#f2f7f0" stroke="#8caa7c" stroke-width="0.9"/>
-  <text x="457" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#7a9a6a">204200</text>
-  <text x="457" y="380" text-anchor="middle" font-size="12" fill="#7a9a6a" font-weight="700">46</text>
-  <text x="457" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#7a9a6a">STABLE</text>
-
-  <!-- 204101 — 32 — STABLE -->
-  <rect x="501" y="356" width="74" height="40" rx="2" fill="#f2f7f0" stroke="#8caa7c" stroke-width="0.9"/>
-  <text x="538" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#7a9a6a">204101</text>
-  <text x="538" y="380" text-anchor="middle" font-size="12" fill="#7a9a6a" font-weight="700">32</text>
-  <text x="538" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#7a9a6a">STABLE</text>
-
-  <!-- 204102 — 31 — STABLE -->
-  <rect x="582" y="356" width="74" height="40" rx="2" fill="#f2f7f0" stroke="#8caa7c" stroke-width="0.9"/>
-  <text x="619" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#7a9a6a">204102</text>
-  <text x="619" y="380" text-anchor="middle" font-size="12" fill="#7a9a6a" font-weight="700">31</text>
-  <text x="619" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#7a9a6a">STABLE</text>
-
-  <!-- 204500 — 29 — STABLE -->
-  <rect x="663" y="356" width="82" height="40" rx="2" fill="#f2f7f0" stroke="#8caa7c" stroke-width="0.9"/>
-  <text x="704" y="368" text-anchor="middle" font-size="5.5" letter-spacing="0.07em" fill="#7a9a6a">204500</text>
-  <text x="704" y="380" text-anchor="middle" font-size="12" fill="#7a9a6a" font-weight="700">29</text>
-  <text x="704" y="392" text-anchor="middle" font-size="6" letter-spacing="0.1em" fill="#7a9a6a">STABLE</text>
-
-  <!-- ── TOOLS STRIP ── -->
-  <line x1="15" y1="403" x2="745" y2="403" stroke="#e0dedd" stroke-width="0.6"/>
-  <text x="15" y="417" font-size="7" letter-spacing="0.09em" fill="#bbbbbb">BUILT WITH</text>
-  <!-- tool tags -->
-  <rect x="83"  y="407" width="52"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="109"  y="418" text-anchor="middle" font-size="6.5" fill="#888">Python</text>
-  <rect x="141" y="407" width="88"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="185"  y="418" text-anchor="middle" font-size="6.5" fill="#888">Excel Workbook</text>
-  <rect x="235" y="407" width="80"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="275"  y="418" text-anchor="middle" font-size="6.5" fill="#888">Census API</text>
-  <rect x="321" y="407" width="50"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="346"  y="418" text-anchor="middle" font-size="6.5" fill="#888">Cloud</text>
-  <rect x="377" y="407" width="96"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="425"  y="418" text-anchor="middle" font-size="6.5" fill="#888">Visual Studio Code</text>
-  <rect x="479" y="407" width="80"  height="16" rx="2" fill="none" stroke="#e0dedd" stroke-width="0.7"/><text x="519"  y="418" text-anchor="middle" font-size="6.5" fill="#888">ArcGIS / Maps</text>
-
-  <!-- Sub-note -->
-  <text x="380" y="448" text-anchor="middle" font-size="7" fill="#cccccc" font-style="italic">Thresholds adjustable in one sheet · designed to be re-run yearly · no formula editing required</text>
-  <text x="380" y="461" text-anchor="middle" font-size="7" fill="#cccccc" font-style="italic">Just City Mayoral Fellowship  ·  City of Salem  ·  Summer 2026</text>
-
-</svg>
-                  <!-- Validation callout -->
-                  <div style="margin-top:1.1rem;padding:0.9rem 1.1rem;background:#fafaf8;border:1px solid #e0dedd;border-left:3px solid #8caa7c;">
-                    <p style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7a9a6a;margin-bottom:0.45rem;font-weight:500;">Real-World Validation</p>
-                    <p style="font-size:12.5px;line-height:1.65;color:#444;">The Point (204300) scored 100 — Salem's densest renter neighborhood, with the city's highest cost burden and 86 affordable units nearing restriction expiry. It ranked 21 points above any other tract. Waterfront tracts with higher-income owner-occupancy scored 29–42. When the results were reviewed by City planning staff and the Mayor's policy team, the rankings aligned with what planners and residents already knew. The numbers matched the city.</p>
-                  </div>
-                  <!-- Coming soon -->
-                  <p style="margin-top:1.1rem;font-size:12px;color:#aaa;letter-spacing:0.07em;text-transform:uppercase;">Full system walkthrough — demo video &amp; workbook upload coming soon</p>
-                </div>
-              </div>
-            </div>
+            <p class="work-role">Side Event Lead &amp; Stakeholder Coordinator</p>
+            <p class="work-company">Harvard XR Community · Cambridge, MA</p>
+            <ul class="work-bullets">
+              <li>Led planning for an annual XR conference with 200+ attendees, 50+ speakers, sponsors, and university partners.</li>
+              <li>Managed outreach, scheduling, and logistics across multiple stakeholder groups.</li>
+            </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- RoboticPlus.AI -->
-        <div class="work-entry">
-          <span class="work-years">2024</span>
-          <div class="work-body">
-            <p class="work-role">Design Researcher</p>
-            <p class="work-company">RoboticPlus.AI · Shanghai</p>
-            <p class="work-note">Parametric design and robotic fabrication of the "Lotus" kinetic architecture installation — translating algorithmic surface geometry into a physical kinetic structure using Grasshopper-to-KUKA toolpath pipelines.</p>
-            <a href="projects/lotus-roboticplus.html" class="work-project-link">View project ↗</a>
-          </div>
+    <section class="about-work">
+      <p class="work-label">Awards, Grants &amp; Credentials</p>
+      <ul class="work-bullets awards-list">
+        <li>Provisional patent pending — modular ceramic façade system for passive cooling and integrated planting (AerroTerra).</li>
+        <li>Semifinalist, Harvard President's Innovation Challenge, 2025.</li>
+        <li>Research funding, Harvard Office for Sustainability and the Salata Institute for Climate and Sustainability.</li>
+        <li>2026 Just City Mayoral Fellow — one of eight selected nationally (Harvard GSD Just City Lab).</li>
+        <li>James A. Britton Memorial Award; Highest Distinction for Thesis, Syracuse University.</li>
+        <li>Gold, Asian Design Award, 2023 — In-Situ Addis Ababa.</li>
+        <li>LEED Green Associate, U.S. Green Building Council.</li>
+      </ul>
+    </section>
+
+    <section class="about-work">
+      <p class="work-label">Skills</p>
+      <div class="skills-grid">
+        <div>
+          <p class="skill-group-label">Computational Design &amp; Fabrication</p>
+          <p class="skill-items">Rhino 3D, Grasshopper, Python, AutoCAD, Revit, parametric workflows, robotic fabrication, physical prototyping and testing</p>
         </div>
-
+        <div>
+          <p class="skill-group-label">Machine Learning &amp; Programming</p>
+          <p class="skill-items">Python, PyTorch (ViT-B/32, ResNet-18, transfer learning), TorchScript, React/TypeScript, API integration, data pipeline automation</p>
+        </div>
+        <div>
+          <p class="skill-group-label">Analysis &amp; Modeling</p>
+          <p class="skill-items">Excel, pandas, energy and thermal performance modeling, LCA and embodied carbon, Scope 1/2/3 emissions, climate risk assessment, KPI tracking, real estate finance</p>
+        </div>
+        <div>
+          <p class="skill-group-label">Reporting Frameworks</p>
+          <p class="skill-items">TCFD, GRESB, GRI, SASB, CSRD, Environmental Product Declarations</p>
+        </div>
+        <div>
+          <p class="skill-group-label">Visualization &amp; GIS</p>
+          <p class="skill-items">ArcGIS, Adobe Creative Suite, Figma, V-Ray, Twinmotion, Blender, TouchDesigner, LiDAR scanning</p>
+        </div>
+        <div>
+          <p class="skill-group-label">Languages</p>
+          <p class="skill-items">English (fluent), Mandarin Chinese (native)</p>
+        </div>
       </div>
     </section>
 
@@ -953,7 +739,7 @@
     <section class="about-open">
       <p class="open-heading">Open To</p>
       <div class="open-body">
-        <p>Currently: Researcher, Built Environment Plus</p>
+        <p>Currently: Building Technology &amp; Resources Intern, Built Environment Plus</p>
         <p style="margin-top:0.4rem;">Full-time roles beginning May 2027.</p>
         <div class="role-tags">
           <span class="role-tag">Building Technology</span>
@@ -985,34 +771,6 @@
       <div class="contact-row">
         <span class="contact-label">LinkedIn</span>
         <a href="https://www.linkedin.com/in/max-zhaoyi-wang/" class="contact-value" target="_blank" rel="noopener">linkedin.com/in/max-zhaoyi-wang</a>
-      </div>
-    </div>
-
-    <!-- ── Research & Analysis ── -->
-    <div class="about-research">
-      <span class="research-label">Research &amp; Analysis</span>
-      <div class="research-entries">
-
-        <div class="research-entry">
-          <div>
-            <a href="about/NNN-REIT-Sustainability-Assessment.pdf" target="_blank" rel="noopener" class="research-title">
-              Sustainability Performance Assessment — NNN REIT, Inc. ↗
-            </a>
-            <p class="research-sub">ESG materiality analysis of a US net-lease REIT · Evaluates decarbonization exposure, physical climate risk, and governance gaps within a triple-net lease structure · Solo</p>
-          </div>
-          <span class="research-tag">Harvard GSD · 2025</span>
-        </div>
-
-        <div class="research-entry">
-          <div>
-            <a href="about/Kilroy-Realty-ESG-Strategy.pdf" target="_blank" rel="noopener" class="research-title">
-              Strategic ESG Transformation — Kilroy Realty Corporation ↗
-            </a>
-            <p class="research-sub">Proposes a three-pillar transformational strategy for a $9.5B REIT — reframing ESG from compliance to value creation through "climate district" frameworks · Team: Max Wang, Tejas Athni, Xavaar Quaranto</p>
-          </div>
-          <span class="research-tag">Harvard SES 5526 · 2025</span>
-        </div>
-
       </div>
     </div>
 
