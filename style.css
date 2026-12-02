@@ -2,16 +2,17 @@
 
 /* ── Variables ── */
 :root {
-  --bg:       #F7F9E1;   /* Morning Mist */
+  --bg:       #FFFFFF;
   --text:     #204654;   /* Teal Waters */
   --muted:    #5A7679;
-  --border:   #DDE3D0;
-  --hover-bg: #ECF0DA;
+  --border:   #E3E9EA;
+  --hover-bg: #F4F7F7;
 
   --green: #CAFFA6;      /* Spring Meadow — design / ecology */
   --blue:  #A9E0F1;      /* Glacial Sky — science / tech */
   --red:   #CC3333;      /* Persian Red — AI */
   --teal:  #204654;
+  --mist:  #F7F9E1;      /* Morning Mist — small accents only */
 
   --font-sans:  Futura, 'Futura PT', 'Jost', 'Century Gothic', 'Avenir Next', sans-serif;
   --font-serif: var(--font-sans);
