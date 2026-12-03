@@ -5,12 +5,12 @@
   document.body.appendChild(dot);
   document.documentElement.classList.add('has-cursor');
 
-  // a work's tag colours, e.g. data-tags="#CAFFA6,#CC3333", become one lens split into slices
-  const lens = tags => {
+  // a work's fields, e.g. data-tags="#379F64,#F76E49", colour the dot: one colour, or one slice per field
+  const tint = tags => {
     const c = tags.split(',');
     if (c.length === 1) return c[0];
     const step = 360 / c.length;
-    return `conic-gradient(from 45deg, ${c.map((col, i) => `${col} ${i * step}deg ${(i + 1) * step}deg`).join(', ')})`;
+    return `conic-gradient(${c.map((col, i) => `${col} ${i * step}deg ${(i + 1) * step}deg`).join(', ')})`;
   };
 
   let x = -100, y = -100, cx = x, cy = y;
@@ -19,9 +19,9 @@
   addEventListener('pointerover', e => {
     const work = e.target.closest('[data-tags]');
     const link = !work && e.target.closest('a, button, [data-cursor]');
-    dot.classList.toggle('lens', !!work);
+    dot.classList.toggle('tint', !!work);
     dot.classList.toggle('link', !!link);
-    if (work) dot.style.setProperty('--lens', lens(work.dataset.tags));
+    if (work) dot.style.setProperty('--lens', tint(work.dataset.tags));
   });
 
   (function follow() {

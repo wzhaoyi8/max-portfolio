@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Max Zhaoyi Wang</title>
-  <meta name="description" content="Max Zhaoyi Wang — work across design, science and AI: architecture, building science, real estate, power and machine learning.">
+  <meta name="description" content="Max Zhaoyi Wang — working at the intersection of design, technology, and power systems: architecture, building science, energy policy and AI.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="score.css">
 </head>
@@ -14,7 +14,7 @@
     <nav>
       <a href="/" class="nav-name">Max Zhaoyi Wang 王昭懿</a>
       <div class="nav-links">
-        <a href="#index">Work</a>
+        <a href="#work">Work</a>
         <a href="about.html">About</a>
         <a href="mailto:zhaoyi_wang@gsd.harvard.edu">Contact</a>
       </div>
@@ -24,35 +24,35 @@
 
   <main>
 
-    <section class="score" aria-label="Work, floating around three keywords: design, science and AI">
-      <canvas aria-hidden="true"></canvas>
-      <div class="score-cards"></div>
-      <h1 class="score-tag">Design at the intersection of<br><em>building intelligence, data infrastructure, and climate value.</em></h1>
-      <div class="score-foot">
-        <span></span>
-        <span>Hover a work to see what it connects to · drag to move it</span>
-      </div>
-    </section>
-
-    <section class="works-index" id="index">
-      <div class="wi-head">
-        <p class="wi-label">Index</p>
-        <div class="wi-filters">
+    <section class="works" id="work" aria-label="Selected work">
+      <h1 class="works-tag">Working at the intersection of<br><em>design, technology, and power systems.</em></h1>
+      <div class="works-bar">
+        <div class="works-sort" role="group" aria-label="Arrange work">
+          <span>Arrange</span>
+          <button type="button" data-sort="selected" class="on">Selected</button>
+          <button type="button" data-sort="year">Year</button>
+          <button type="button" data-sort="field">Field</button>
+        </div>
+        <div class="works-filters" role="group" aria-label="Filter work by field">
           <button type="button" data-key="all" class="on">All</button>
-          <button type="button" data-key="design"><i style="background:#CAFFA6"></i>Design</button>
-          <button type="button" data-key="science"><i style="background:#A9E0F1"></i>Science</button>
-          <button type="button" data-key="ai"><i style="background:#CC3333"></i>AI</button>
+          <button type="button" data-key="design" data-tags="#379F64" style="--key:#379F64">Design</button>
+          <button type="button" data-key="tech" data-tags="#1963C0" style="--key:#1963C0">Technology</button>
+          <button type="button" data-key="ai" data-tags="#F76E49" style="--key:#F76E49">AI</button>
         </div>
       </div>
-      <ol class="wi-list"></ol>
-      <a href="about/Portfolio_MaxWang.pdf" class="wi-more" target="_blank" rel="noopener">View Full Portfolio ↗</a>
+      <ol class="works-grid"></ol>
+      <a href="about/Portfolio_MaxWang.pdf" class="works-more" target="_blank" rel="noopener">View full portfolio ↗</a>
     </section>
 
   </main>
 
   <footer>
     <span>Max Zhaoyi Wang &nbsp;©&nbsp; 2026</span>
-    <a href="mailto:zhaoyi_wang@gsd.harvard.edu">zhaoyi_wang@gsd.harvard.edu</a>
+    <span class="footer-links">
+      <a href="mailto:zhaoyi_wang@gsd.harvard.edu">Email</a>
+      <a href="https://www.linkedin.com/in/max-zhaoyi-wang/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/maxwang1212_/" target="_blank" rel="noopener">Instagram ↗</a>
+    </span>
   </footer>
 
   <script src="score.js"></script>

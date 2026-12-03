@@ -53,6 +53,7 @@
   gap: 3rem;
   border-bottom: 1px solid var(--border);
 }
+.project-header.no-hero { padding-top: clamp(3.5rem, 8vw, 6rem); }
 .project-header h1 {
   font-family: var(--font-serif);
   font-weight: 300;
