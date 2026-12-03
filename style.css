@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap');
 
 /* ── Variables ── */
 :root {
@@ -14,7 +14,7 @@
   --teal:  #204654;
   --mist:  #F7F9E1;      /* Morning Mist — small accents only */
 
-  --font-sans:  Futura, 'Futura PT', 'Jost', 'Century Gothic', 'Avenir Next', sans-serif;
+  --font-sans:  'Jost', Futura, 'Futura PT', 'Century Gothic', sans-serif;
   --font-serif: var(--font-sans);
 
   --max-width: 1200px;
@@ -28,7 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-weight: 400;
+  font-weight: 300;
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -37,25 +37,34 @@ a { color: inherit; text-decoration: none; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 ::selection { background: var(--green); color: var(--teal); }
 
-/* ── Circle cursor (cursor.js) ── */
+/* ── Cursor (cursor.js): dot · ring on links · tinted lens on works ── */
 .has-cursor, .has-cursor * { cursor: none !important; }
 .cursor {
   position: fixed;
   left: 0;
   top: 0;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid #fff;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
+  background: var(--text);
+  border: 1px solid transparent;
   pointer-events: none;
   z-index: 9999;
-  mix-blend-mode: difference;
   opacity: 0;
-  transition: width 0.25s ease, height 0.25s ease, opacity 0.2s ease;
+  transition: width 0.3s ease, height 0.3s ease, background 0.3s, border-color 0.3s, opacity 0.2s;
 }
 .cursor.on { opacity: 1; }
-.cursor.big { width: 56px; height: 56px; }
-.cursor.down { width: 14px; height: 14px; }
+.cursor.link { width: 34px; height: 34px; background: transparent; border-color: var(--text); }
+.cursor.lens {
+  width: 104px;
+  height: 104px;
+  background: var(--lens);
+  opacity: 0.62;
+  mix-blend-mode: multiply;
+  -webkit-backdrop-filter: grayscale(1) contrast(1.35);
+  backdrop-filter: grayscale(1) contrast(1.35);
+}
+.cursor.down { transform-origin: center; }
 
 /* ── Nav ── */
 header {
@@ -74,7 +83,7 @@ nav {
   align-items: center;
 }
 .nav-name {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 14px;
   letter-spacing: 0.02em;
 }

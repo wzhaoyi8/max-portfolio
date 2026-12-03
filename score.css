@@ -15,6 +15,21 @@
 .score canvas { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 1; }
 .score-cards { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 
+/* tagline */
+.score-tag {
+  position: absolute;
+  left: var(--pad);
+  top: clamp(1.75rem, 4vh, 3rem);
+  z-index: 3;
+  max-width: 620px;
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  pointer-events: none;
+}
+.score-tag em { font-style: normal; color: var(--muted); }
+
 /* keywords */
 .clef {
   position: absolute;
@@ -34,7 +49,7 @@
   align-items: center;
   gap: 0.6rem;
   font-size: clamp(30px, 3.6vw, 52px);
-  font-weight: 500;
+  font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
@@ -119,7 +134,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 10.5px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -203,7 +218,7 @@
 }
 .wi-list a:hover { background: var(--hover-bg); padding-left: 0.6rem; padding-right: 0.6rem; }
 .wi-num { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
-.wi-title { font-size: 15px; font-weight: 500; }
+.wi-title { font-size: 15px; font-weight: 400; }
 .wi-sub { font-size: 13px; color: var(--muted); }
 .wi-dots { display: inline-flex; gap: 4px; justify-content: flex-end; }
 .wi-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(32, 70, 84, 0.25); }
@@ -222,6 +237,7 @@
 
 @media (max-width: 700px) {
   .score { min-height: 0; max-height: none; }
+  .score-tag { font-size: 19px; right: var(--pad); }
   .clef-word { font-size: 26px; }
   .clef-sub { font-size: 9.5px; }
   .float-word { font-size: 10px; }

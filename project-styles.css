@@ -26,7 +26,7 @@
 .back-link:hover { color: var(--text); }
 .project-nav-name {
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 300;
 }
 
 /* ── Hero ── */
@@ -55,7 +55,7 @@
 }
 .project-header h1 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.2;
 }

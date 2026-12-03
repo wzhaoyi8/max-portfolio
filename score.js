@@ -7,8 +7,8 @@
   const ORDER = ['design', 'science', 'ai'];
   // anchors: a gentle wave across the page (desktop) or down it (mobile) — never a triangle
   const ANCHOR = {
-    wide: { design: [0.21, 0.5], science: [0.6, 0.62], ai: [0.87, 0.36] },
-    tall: { design: [0.34, 0.07], science: [0.64, 0.66], ai: [0.4, 0.93] },
+    wide: { design: [0.22, 0.58], science: [0.6, 0.66], ai: [0.87, 0.42] },
+    tall: { design: [0.34, 0.15], science: [0.64, 0.68], ai: [0.4, 0.94] },
   };
   const S = 'images/score/';
   const WORKS = [
@@ -33,9 +33,9 @@
     { t: 'Have a Good Sleep', s: 'Virtual reality video artwork · Arezzo', k: ['design'], h: 'projects/have-a-good-sleep.html', slug: 'have-a-good-sleep' },
   ];
   const WORDS = {
-    design: ['Rhino', 'Grasshopper', 'Revit', 'UI/UX', 'Figma', 'ceramics', 'landscape', 'real estate development', 'model making'],
-    science: ['building science', 'HVAC', 'life-cycle assessment', 'TPMS geometry', 'finance', 'capital markets', 'Python', 'ArcGIS', 'thermal comfort'],
-    ai: ['PyTorch', 'computer vision', 'machine learning', 'power grid', 'data centers', 'battery storage', 'electricity markets', 'Python agents', 'automation'],
+    design: ['Rhino', 'Grasshopper', 'UI/UX', 'ceramics', 'real estate development'],
+    science: ['building science', 'life-cycle assessment', 'TPMS geometry', 'finance', 'Python'],
+    ai: ['PyTorch', 'computer vision', 'power grid', 'data centers', 'battery storage'],
   };
 
   const root = document.querySelector('.score');
@@ -56,6 +56,7 @@
     a.className = 'score-card';
     a.href = w.h;
     a.draggable = false;
+    a.dataset.tags = w.k.map(k => KEYS[k].color).join(',');
     a.innerHTML = `<div class="sc-img"><img class="sc-cover" src="${S}${w.slug}-cover.webp" alt="${w.t}" loading="lazy" draggable="false">` +
       (w.slug === 'geometry-as-function' ? '' : `<img class="sc-thumb" src="${S}${w.slug}-thumb.webp" alt="" loading="lazy" draggable="false">`) +
       `</div><div class="sc-cap"><span class="sc-title"><span class="sc-dots">${dots(w.k)}</span>${w.t}</span><span class="sc-sub">${w.s}</span></div>`;
@@ -69,6 +70,7 @@
     b.className = 'clef';
     b.type = 'button';
     b.style.setProperty('--key', KEYS[k].color);
+    b.dataset.tags = KEYS[k].color;
     b.innerHTML = `<span class="clef-word">${KEYS[k].label}</span><span class="clef-sub">${KEYS[k].sub}</span>`;
     root.appendChild(b);
     kws[k] = { el: b, x: 0, y: 0, phase: rand() * 6.28 };
@@ -100,7 +102,7 @@
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    CW = (tall ? 104 : clamp(W * 0.098, 100, 156)) * shrink;
+    CW = (tall ? 104 : clamp(W * 0.09, 96, 148)) * shrink;
 
     const A = tall ? ANCHOR.tall : ANCHOR.wide;
     ORDER.forEach(k => {
@@ -110,8 +112,10 @@
     });
 
     seed = 11;
-    const pad = tall ? 12 : 20, top = tall ? 16 : 24, bottom = tall ? 24 : 56;
-    const placed = ORDER.map(k => ({ x: kws[k].x - kws[k].w / 2 - 14, y: kws[k].y - kws[k].h / 2 - 12, w: kws[k].w + 28, h: kws[k].h + 24 }));
+    const pad = tall ? 14 : clamp(W * 0.02, 16, 32), top = tall ? 16 : 24, bottom = tall ? 24 : 56;
+    const rr = root.getBoundingClientRect(), tg = root.querySelector('.score-tag').getBoundingClientRect();
+    const placed = [{ x: tg.left - rr.left - 8, y: tg.top - rr.top - 8, w: tg.width + 16, h: tg.height + 16 }];
+    placed.push(...ORDER.map(k => ({ x: kws[k].x - kws[k].w / 2 - 14, y: kws[k].y - kws[k].h / 2 - 12, w: kws[k].w + 28, h: kws[k].h + 24 })));
     const free = (x, y, w, h) => x >= pad && y >= top && x + w <= W - pad && y + h <= H - bottom &&
       placed.every(o => x + w + pad <= o.x || o.x + o.w + pad <= x || y + h + pad <= o.y || o.y + o.h + pad <= y);
     let failed = false;
@@ -124,11 +128,13 @@
       const by = w.k.reduce((s, k) => s + kws[k].y, 0) / w.k.length + (rand() - 0.5) * 40;
       const a0 = rand() * Math.PI * 2, sx = tall ? 1.4 : 0.85, sy = tall ? 0.7 : 1.35;
       let spot = null;
+      const reach = tall ? H * (w.k.length === 1 ? 0.16 : 0.12) : W * (w.k.length === 1 ? 0.21 : 0.13);
       for (let r = 0; r < Math.max(W, H) && !spot; r += 6) {
         const n = Math.max(10, Math.round((2 * Math.PI * r) / 14));
         for (let j = 0; j < n && !spot; j++) {
           const ang = a0 + (j / n) * Math.PI * 2;
           const x = bx + Math.cos(ang) * r * sx - w.w / 2, y = by + Math.sin(ang) * r * sy - w.h / 2;
+          if (Math.abs(tall ? y + w.h / 2 - by : x + w.w / 2 - bx) > reach) continue;
           if (free(x, y, w.w, w.h)) spot = [x, y];
         }
       }
@@ -136,7 +142,7 @@
       [w.x, w.y] = spot || [clamp(bx - w.w / 2, pad, W - w.w - pad), clamp(by - w.h / 2, top, H - w.h - bottom)];
       placed.push({ x: w.x, y: w.y, w: w.w, h: w.h });
     }
-    if (failed && (tall ? extra < 2000 : shrink > 0.6)) return layout(tall ? extra + 200 : 0, tall ? 1 : shrink * 0.92);
+    if (failed && (tall ? extra < 2400 : shrink > 0.55)) return layout(tall ? extra + 200 : 0, tall ? 1 : shrink * 0.92);
     WORKS.forEach(w => { w.hx = w.x; w.hy = w.y; w.el.style.width = w.w + 'px'; });
 
     words.forEach((d, i) => {
@@ -265,6 +271,7 @@
     WORKS.forEach((w, i) => {
       const li = document.createElement('li');
       li.dataset.keys = w.k.join(' ');
+      li.dataset.tags = w.k.map(k => KEYS[k].color).join(',');
       li.innerHTML = `<a href="${w.h}"><span class="wi-num">${String(i + 1).padStart(2, '0')}</span>` +
         `<span class="wi-title">${w.t}</span><span class="wi-sub">${w.s}</span><span class="wi-dots">${dots(w.k)}</span></a>`;
       list.appendChild(li);
