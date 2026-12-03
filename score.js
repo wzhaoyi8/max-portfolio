@@ -6,27 +6,27 @@
     ai:     { label: 'AI',         color: '#F76E49' },
   };
   const S = 'images/score/';
-  // featured work first (the previous homepage's selection), then the rest, newest first
+  // newest first; ongoing work (AerroTerra) counts as now
   const WORKS = [
-    { t: 'AerroTerra', y: 2025, s: 'TPMS ceramic façade farming system · Harvard Innovation Labs', k: ['design', 'tech'], h: 'projects/aerroterra.html', slug: 'aerroterra' },
-    { t: 'Robotic Low Relief', y: 2026, s: 'Parametric surface to robotic carving · GSD', k: ['design', 'tech'], h: 'projects/digital-ceramics.html', slug: 'robotic-low-relief' },
-    { t: 'Latent Kiln', y: 2025, s: 'Vision models that read ceramics by dynasty and region', k: ['design', 'tech', 'ai'], h: 'projects/latent-kiln.html', slug: 'latent-kiln' },
-    { t: 'Wires or Storage?', y: 2026, s: 'Transmission congestion vs. battery storage · Harvard ES 215', k: ['tech', 'ai'], h: 'projects/wires-or-storage.html', slug: 'wires-or-storage' },
-    { t: 'In-Situ Addis Ababa', y: 2024, s: 'Modular waste upcycling · Asian Design Award Gold', k: ['design'], h: 'projects/addis-ababa.html', slug: 'addis-ababa' },
-    { t: 'Nature Sanctum', y: 2024, s: 'A rainwater apparatus that cleanses the air · London', k: ['design', 'tech'], h: 'projects/nature-sanctum.html', slug: 'nature-sanctum' },
-    { t: 'The "Lotus"', y: 2024, s: 'Kinetic architecture · RoboticPlus.AI', k: ['design', 'tech'], h: 'projects/lotus-roboticplus.html', slug: 'lotus' },
-    { t: 'Newhouse III', y: 2024, s: 'HVAC, life-cycle assessment and Galapagos optimisation', k: ['tech'], h: 'projects/newhouse.html', slug: 'newhouse' },
-    { t: 'Geometry as Function', y: 2026, s: 'TPMS lattices that move liquid in microgravity · MIT 16.88J', k: ['design', 'tech'], h: 'projects/geometry-as-function.html', slug: 'geometry-as-function' },
-    { t: 'Eckel Art Enclave', y: 2024, s: 'Modular prefab bands for an artist residency', k: ['design'], h: 'projects/eckel-art-enclave.html', slug: 'eckel-art-enclave' },
-    { t: 'Supergraphic', y: 2024, s: 'Light installation on the Erie Canal', k: ['design'], h: 'projects/supergraphic-erie-canal.html', slug: 'supergraphic-erie-canal' },
-    { t: 'COLO Coffee', y: 2024, s: 'Pop-up and brand design workshop · Syracuse', k: ['design'], h: 'projects/colo-coffee.html', slug: 'colo-coffee' },
-    { t: 'Self-Build Houses', y: 2023, s: 'Robotic-arm self-build housing research · Kunshan', k: ['design', 'tech'], h: 'projects/self-build-kunshan.html', slug: 'self-build-kunshan' },
-    { t: "Rwanda's Odyssey", y: 2023, s: 'A 30-foot scroll of 130 years · exhibited in Syracuse and Tokyo', k: ['design'], h: 'projects/rwanda-odyssey.html', slug: 'rwanda-odyssey' },
-    { t: 'Il Symbiotico Museo', y: 2023, s: 'Nature reclaims Fascist architecture · Marsala, Sicily', k: ['design'], h: 'projects/il-symbiotico-museo.html', slug: 'il-symbiotico-museo' },
-    { t: 'Hope for Life', y: 2023, s: 'Primary school construction · Kigali, Rwanda', k: ['design'], h: 'projects/hope-for-life-kigali.html', slug: 'hope-for-life-kigali' },
-    { t: 'Kairalooro School', y: 2023, s: 'Primary school competition · Senegal', k: ['design'], h: 'projects/kairalooro-school.html', slug: 'kairalooro-school' },
-    { t: 'Have a Good Sleep', y: 2023, s: 'Virtual reality video artwork · Arezzo', k: ['design'], h: 'projects/have-a-good-sleep.html', slug: 'have-a-good-sleep' },
-    { t: 'On-Soil', y: 2022, s: 'Luffa as a building material that cleans soil', k: ['design', 'tech'], h: 'projects/on-soil.html', slug: 'on-soil' },
+    { t: 'Geometry as Function', y: 'Fall 2026', s: 'TPMS lattices that move liquid in microgravity · MIT 16.88J', k: ['design', 'tech'], h: 'projects/geometry-as-function.html', slug: 'geometry-as-function' },
+    { t: 'Power System Term Project', y: 'Fall 2026', s: 'Wires or storage? Transmission congestion vs. battery storage · Harvard ES 215', k: ['tech', 'ai'], h: 'projects/wires-or-storage.html', slug: 'wires-or-storage' },
+    { t: 'AerroTerra', y: '2025 – now', s: 'TPMS ceramic façade farming system · Harvard Innovation Labs', k: ['design', 'tech'], h: 'projects/aerroterra.html', slug: 'aerroterra' },
+    { t: 'Robotic Low Relief', y: 'Spring 2026', s: 'Parametric surface to robotic carving · GSD', k: ['design', 'tech'], h: 'projects/digital-ceramics.html', slug: 'robotic-low-relief' },
+    { t: 'Latent Kiln', y: 'Fall 2025', s: 'Vision models that read ceramics by dynasty and region', k: ['design', 'tech', 'ai'], h: 'projects/latent-kiln.html', slug: 'latent-kiln' },
+    { t: 'COLO Coffee', y: 'Winter 2024', s: 'Pop-up and brand design workshop · Syracuse', k: ['design'], h: 'projects/colo-coffee.html', slug: 'colo-coffee' },
+    { t: 'In-Situ Addis Ababa', y: 'Fall 2024', s: 'Modular waste upcycling · Asian Design Award Gold', k: ['design'], h: 'projects/addis-ababa.html', slug: 'addis-ababa' },
+    { t: 'Nature Sanctum', y: 'Fall 2024', s: 'A rainwater apparatus that cleanses the air · London', k: ['design', 'tech'], h: 'projects/nature-sanctum.html', slug: 'nature-sanctum' },
+    { t: 'Supergraphic', y: 'Fall 2024', s: 'Light installation on the Erie Canal', k: ['design'], h: 'projects/supergraphic-erie-canal.html', slug: 'supergraphic-erie-canal' },
+    { t: 'The "Lotus"', y: 'Summer 2024', s: 'Kinetic architecture · RoboticPlus.AI', k: ['design', 'tech'], h: 'projects/lotus-roboticplus.html', slug: 'lotus' },
+    { t: 'Eckel Art Enclave', y: 'Spring 2024', s: 'Modular prefab bands for an artist residency', k: ['design'], h: 'projects/eckel-art-enclave.html', slug: 'eckel-art-enclave' },
+    { t: 'Newhouse III', y: 'Spring 2024', s: 'HVAC, life-cycle assessment and Galapagos optimisation', k: ['tech'], h: 'projects/newhouse.html', slug: 'newhouse' },
+    { t: "Rwanda's Odyssey", y: '2023 – 24', s: 'A 30-foot scroll of 130 years · exhibited in Syracuse and Tokyo', k: ['design'], h: 'projects/rwanda-odyssey.html', slug: 'rwanda-odyssey' },
+    { t: 'Self-Build Houses', y: '2023 – 24', s: 'Robotic-arm self-build housing research · Kunshan', k: ['design', 'tech'], h: 'projects/self-build-kunshan.html', slug: 'self-build-kunshan' },
+    { t: 'Hope for Life', y: 'Summer 2023', s: 'Primary school construction · Kigali, Rwanda', k: ['design'], h: 'projects/hope-for-life-kigali.html', slug: 'hope-for-life-kigali' },
+    { t: 'Kairalooro School', y: 'Summer 2023', s: 'Primary school competition · Senegal', k: ['design'], h: 'projects/kairalooro-school.html', slug: 'kairalooro-school' },
+    { t: 'Il Symbiotico Museo', y: 'Spring 2023', s: 'Nature reclaims Fascist architecture · Marsala, Sicily', k: ['design'], h: 'projects/il-symbiotico-museo.html', slug: 'il-symbiotico-museo' },
+    { t: 'Have a Good Sleep', y: 'Spring 2023', s: 'Virtual reality video artwork · Arezzo', k: ['design'], h: 'projects/have-a-good-sleep.html', slug: 'have-a-good-sleep' },
+    { t: 'On-Soil', y: 'Spring 2022', s: 'Luffa as a building material that cleans soil', k: ['design', 'tech'], h: 'projects/on-soil.html', slug: 'on-soil' },
   ];
 
   const grid = document.querySelector('.works-grid');
@@ -66,15 +66,14 @@
   });
 
   // ── arrange + filter, with every work gliding from where it was to where it lands ──
-  let sort = 'selected', key = 'all';
+  let sort = 'time', key = 'all';
   function arrange() {
     const items = [...grid.children].filter(el => el.isConnected);
     const before = new Map(items.map(el => [el, el.getBoundingClientRect()]));
 
     const show = w => key === 'all' || w.k.includes(key);
     let order;
-    if (sort === 'year') order = [...WORKS].sort((a, b) => b.y - a.y || a.i - b.i);
-    else if (sort === 'field') order = GROUPS.flatMap(g => [g, ...WORKS.filter(g.test)]);
+    if (sort === 'field') order = GROUPS.flatMap(g => [g, ...WORKS.filter(g.test)]);
     else order = WORKS;
     grid.replaceChildren(...order.map(o => o.el || o));
     WORKS.forEach(w => { w.el.hidden = !show(w); });
